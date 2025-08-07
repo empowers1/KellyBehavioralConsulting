@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dr. Beth Kelly, PhD, BCBA - Early Childhood Behavioral Consultation</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #fefefe;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #6b8cae 0%, #8db4d3 100%);
+      color: white;
+      padding: 1rem 0;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      transition: opacity 0.3s;
+    }
+
+    .nav-links a:hover {
+      opacity: 0.8;
+    }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .mobile-menu span {
+      width: 25px;
+      height: 3px;
+      background: white;
+      margin: 3px 0;
+      transition: 0.3s;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(rgba(107, 140, 174, 0.8), rgba(141, 180, 211, 0.8)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23f0f5fa" width="1200" height="600"/><circle fill="%23e6f2ff" cx="200" cy="150" r="80" opacity="0.3"/><circle fill="%23d1e8ff" cx="800" cy="300" r="120" opacity="0.2"/><circle fill="%23bee0ff" cx="1000" cy="100" r="60" opacity="0.4"/></svg>');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      padding: 140px 0 80px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      font-weight: normal;
+    }
+
+    .hero .subtitle {
+      font-size: 1.3rem;
+      margin-bottom: 2rem;
+      opacity: 0.95;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+      font-size: 1.2rem;
+      line-height: 1.7;
+      margin-bottom: 3rem;
+    }
+
+    .cta-button {
+      display: inline-block;
+      background: #e8934f;
+      color: white;
+      padding: 15px 30px;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: bold;
+      transition: all 0.3s;
+      font-size: 1.1rem;
+    }
+
+    .cta-button:hover {
+      background: #d67d38;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(232, 147, 79, 0.3);
+    }
+
+    /* Main Content Sections */
+    .section {
+      padding: 80px 0;
+    }
+
+    .section:nth-child(even) {
+      background: #f8fbff;
+    }
+
+    .section h2 {
+      font-size: 2.5rem;
+      text-align: center;
+      margin-bottom: 3rem;
+      color: #6b8cae;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .service-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .service-card h3 {
+      color: #6b8cae;
+      margin-bottom: 1rem;
+      font-size: 1.4rem;
+    }
+
+    /* About Section */
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 3rem;
+      align-items: center;
+      margin-top: 2rem;
+    }
+
+    .about-image {
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAEsASwDASIAAhEBAxEB/8QAGwAAAQUBAQAAAAAAAAAAAAAABQIDBAYHAQj/xAAyEAABAwMCBAQFBAMAAwEAAAABAAIDBAURBiEHEjFBE1FhcQgUIoGRMqGx0ULB4fDx/8QAGAEAAwEBAAAAAAAAAAAAAAAAAAECAwT/xAAfEQEBAQEAAgIDAAD4AQAAAAEAAgMREiExQVEEImH/2gAMAwEAAhEDEQA/AOpoKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKAKKKKA
+
+
+          .credentials {
+          text-align: center;
+          margin: 2rem 0;
+        }
+
+        .credentials .cred-item {
+          display: inline-block;
+          background: #e8f4ff;
+          color: #6b8cae;
+          padding: 8px 16px;
+          margin: 5px;
+          border-radius: 20px;
+          font-weight: bold;
+        }
+
+        /* How to Get Started */
+        .steps {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+          gap: 2rem;
+          margin-top: 3rem;
+        }
+
+        .step {
+          text-align: center;
+          padding: 2rem;
+        }
+
+        .step-number {
+          background: #e8934f;
+          color: white;
+          width: 60px;
+          height: 60px;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 1.5rem;
+          font-weight: bold;
+          margin: 0 auto 1rem;
+        }
+
+        .step h3 {
+          color: #6b8cae;
+          margin-bottom: 1rem;
+        }
+
+        /* Contact Form */
+        .contact-form {
+          background: white;
+          padding: 3rem;
+          border-radius: 15px;
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+          max-width: 600px;
+          margin: 2rem auto;
+        }
+
+        .form-group {
+          margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+          display: block;
+          margin-bottom: 0.5rem;
+          font-weight: bold;
+          color: #6b8cae;
+        }
+
+        .form-group input,
+        .form-group textarea {
+          width: 100%;
+          padding: 12px;
+          border: 2px solid #e0e0e0;
+          border-radius: 8px;
+          font-size: 1rem;
+          transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+          outline: none;
+          border-color: #6b8cae;
+        }
+
+        .form-group textarea {
+          height: 120px;
+          resize: vertical;
+        }
+
+        .submit-btn {
+          background: #6b8cae;
+          color: white;
+          padding: 15px 30px;
+          border: none;
+          border-radius: 50px;
+          font-size: 1.1rem;
+          cursor: pointer;
+          width: 100%;
+          transition: background 0.3s;
+        }
+
+        .submit-btn:hover {
+          background: #5a7a9a;
+        }
+
+        /* Footer */
+        footer {
+          background: #333;
+          color: white;
+          text-align: center;
+          padding: 2rem 0;
+        }
+
+        .footer-content {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+          gap: 2rem;
+          margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+          margin-bottom: 1rem;
+          color: #8db4d3;
+        }
+
+        .contact-info {
+          font-style: normal;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+          .nav-links {
+            display: none;
+          }
+
+          .mobile-menu {
+            display: flex;
+          }
+
+          .hero h1 {
+            font-size: 2rem;
+          }
+
+          .hero .subtitle {
+            font-size: 1.1rem;
+          }
+
+          .about-content {
+            grid-template-columns: 1fr;
+            text-align: center;
+          }
+
+          .about-image {
+            width: 200px;
+            height: 200px;
+            font-size: 3rem;
+          }
+
+          .section h2 {
+            font-size: 2rem;
+          }
+
+          .contact-form {
+            margin: 2rem 1rem;
+            padding: 2rem;
+          }
+        }
+
+        /* Smooth scrolling */
+        html {
+          scroll-behavior: smooth;
+        }
+
+        /* Animation for elements coming into view */
+        .fade-in {
+          opacity: 0;
+          transform: translateY(30px);
+          transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+          opacity: 1;
+          transform: translateY(0);
+        }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav class="container">
+      <div class="logo">Kelly Behavioral Consulting</div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#get-started">Get Started</a></li>
+        <li><a href="#payment">Payment</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="mobile-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="container">
+        <h1 class="fade-in">Supporting Families Through Every Step</h1>
+        <p class="subtitle fade-in">Early Childhood Behavioral Consultation in Seattle</p>
+        <div class="hero-content fade-in">
+          Parenting is one of the most rewarding—and challenging—journeys we take. Whether you're navigating tantrums, transitions, or everyday routines, you don't have to do it alone. I offer compassionate, personalized behavior consulting for families with young children, grounded in evidence-based practices and real-world experience. Based in Seattle and available both in-person and online, my goal is to help you build a calmer, more connected home life—one small step at a time.
+        </div>
+        <a href="#contact" class="cta-button fade-in">Start Your Journey Today</a>
+      </div>
+    </section>
+
+    <section id="services" class="section">
+      <div class="container">
+        <h2 class="fade-in">1:1 Parent Coaching Services</h2>
+        <div class="services-grid">
+          <div class="service-card fade-in">
+            <h3>Behavioral Challenges</h3>
+            <p>Navigate tantrums, aggression, and challenging behaviors with evidence-based strategies tailored to your child's unique needs.</p>
+          </div>
+          <div class="service-card fade-in">
+            <h3>Daily Routines & Transitions</h3>
+            <p>Build smoother morning routines, bedtime schedules, and transitions that work for your family's lifestyle.</p>
+          </div>
+          <div class="service-card fade-in">
+            <h3>Sleep Support</h3>
+            <p>Develop healthy sleep habits and routines using gentle, behavior-based approaches that promote better rest for everyone.</p>
+          </div>
+          <div class="service-card fade-in">
+            <h3>Communication & Social Skills</h3>
+            <p>Support your child's communication development and social interactions through practical, everyday strategies.</p>
+          </div>
+          <div class="service-card fade-in">
+            <h3>Virtual & In-Home Sessions</h3>
+            <p>Choose the format that works best for your family—convenient online sessions or personalized in-home consultations.</p>
+          </div>
+          <div class="service-card fade-in">
+            <h3>Individualized Support Plans</h3>
+            <p>Receive customized strategies and support plans designed specifically for your family's goals and challenges.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <h2 class="fade-in">About Dr. Beth Kelly</h2>
+        <div class="credentials fade-in">
+
+        </div>
+        <div class="about-content">
+          <div class="about-image fade-in">
+            <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #6b8cae, #8db4d3); display: flex; align-items: center; justify-content: center; color: white; font-size: 4rem; border-radius: 50%;">
+              BK
+            </div>
+            <!-- To add your professional photo, replace the div above with: 
+                             <img src="path-to-your-photo.jpg" alt="Dr. Beth Kelly" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;" />
+                        -->
+          </div>
+          <div class="fade-in">
+            <p>Hi, I'm Dr. Beth Kelly, a Board Certified Behavior Analyst (BCBA) with over a decade of experience supporting families and children through compassionate, evidence-based behavioral consultation. I earned my BCBA in 2013 and completed my Ph.D. in Special Education with an empahsis in ABA at the University of Washington in 2021. Seattle has long been my home, and I'm proud to serve families here both in person and online.</p>
+
+            <p>As a parent of two school-aged children in the Seattle Public School district, I understand firsthand the joys and struggles of parenting in today's modern world. I bring professional expertise, lived experience, and a scientific lens to every consultation, offering practical, individualized support grounded in the science of behavior.</p>
+
+            <p>Whether you're looking for guidance on sleep routines, challenging behaviors, communication, or everyday transitions, I'm here to help—offering both virtual and in-home sessions tailored to your family's needs.</p>
+
+            <p><strong>Let's work together to make your everyday life a little easier—and a lot more joyful.</strong></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="get-started" class="section">
+      <div class="container">
+        <!DOCTYPE html>
+        <html lang="en">
+
+        <head>
+          <meta charset="UTF-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1.0">
+          <title>How to Get Started</title>
+          <style>
+            body {
+              font-family: Arial, sans-serif;
+              background-color: #f7f7f7;
+              padding: 40px;
+            }
+
+            h2 {
+              text-align: center;
+              margin-bottom: 30px;
+            }
+
+            .steps {
+              display: flex;
+              flex-direction: column;
+              gap: 20px;
+              max-width: 800px;
+              margin: 0 auto;
+            }
+
+            .step {
+              background-color: #ffffff;
+              border: 1px solid #ddd;
+              border-radius: 10px;
+              padding: 20px;
+              box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+              transition: transform 0.3s;
+            }
+
+            .step:hover {
+              transform: translateY(-5px);
+            }
+
+            .step-number {
+              font-size: 24px;
+              font-weight: bold;
+              background-color: #87CEEB;
+              color: white;
+              width: 40px;
+              height: 40px;
+              text-align: center;
+              line-height: 40px;
+              border-radius: 50%;
+              margin-bottom: 10px;
+            }
+
+            .step h3 {
+              margin: 10px 0 5px;
+            }
+
+            .step p {
+              margin: 0;
+            }
+
+            /* Optional: fade-in animation */
+            .fade-in {
+              opacity: 0;
+              animation: fadeIn 1s ease-in forwards;
+            }
+
+            .fade-in:nth-child(1) {
+              animation-delay: 0.2s;
+            }
+
+            .fade-in:nth-child(2) {
+              animation-delay: 0.4s;
+            }
+
+            .fade-in:nth-child(3) {
+              animation-delay: 0.6s;
+            }
+
+            @keyframes fadeIn {
+              to {
+                opacity: 1;
+              }
+            }
+          </style>
+        </head>
+
+        <body>
+
+          <h2 class="fade-in">How to Get Started</h2>
+
+          <div class="steps">
+            <div class="step fade-in">
+              <div class="step-number">1</div>
+              <h3>Submit an Inquiry Form</h3>
+              <p>Complete our simple inquiry form below to tell us about your family's needs. You will receive a response within 3 business days.</p>
+            </div>
+
+            <div class="step fade-in">
+              <div class="step-number">2</div>
+              <h3>Free Consultation Call</h3>
+              <p>I'll schedule a no-obligation, 15-minute free consultation call to learn more about your needs and determine whether I may be a good fit for your family.</p>
+            </div>
+
+            <div class="step fade-in">
+              <div class="step-number">3</div>
+              <h3>Begin Coaching!</h3>
+              <p>Once we've determined we're a good match, we'll schedule your first coaching session and begin working together toward your family's goals.</p>
+            </div>
+          </div>
+
+        </body>
+
+        </html>
+
+        <section id="payment" class="section">
+          <div class="container">
+            <h2 class="fade-in">Payment & Insurance</h2>
+            <div class="payment-info fade-in" style="max-width: 800px; margin: 0 auto; text-align: center; background: white; padding: 3rem; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+              <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 2rem;">
+                My behavioral consultation services are provided on a private pay basis. While I don't bill insurance directly, I can provide detailed superbills upon request that may be submitted to your insurance provider for potential out-of-network reimbursement.
+              </p>
+              <p style="font-size: 1.1rem; line-height: 1.7; color: #666;">
+                I encourage you to contact your insurance provider before our first session to inquire about coverage for behavioral consultation services under your out-of-network applied behavior analysis or behavioral health benefits. Many families find they can receive partial reimbursement for these services.
+              </p>
+            </div>
+          </div>
+        </section>
+        <div class="container">
+          <h2 class="fade-in">Get In Touch</h2>
+          <p style="text-align: center; font-size: 1.2rem; margin-bottom: 2rem;" class="fade-in">
+            Ready to take the first step? Complete the form below and I'll be in touch within 72 hours.
+            <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfua533HeBJYuzXQw2vgdxM-yUE6w5Jx5CDg5cyOGZcDuMYEg/viewform?embedded=true" width="100%" height="900" frameborder="0" marginheight="0" marginwidth="0">
+              Loading…
+            </iframe>
+          <footer style="background-color: #f8f9fa; padding: 50px 20px; border-top: 1px solid #ddd; font-family: Arial, sans-serif;">
+            <div style="max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 30px;">
+
+              <div class="footer-section" style="flex: 1; min-width: 250px;">
+                <h3 style="margin-bottom: 15px; font-size: 18px; color: #333;">Credentials</h3>
+                <ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8;">
+                  <li style="color: #555;">PhD in Special Education (ABA emphasis)</li>
+                  <li style="color: #555;">Board Certified Behavior Analyst (BCBA)</li>
+                  <li style="color: #555;">Licensed Behavior Analyst (LBA) - Washington State</li>
+                </ul>
+              </div>
+
+              <div class="footer-section" style="flex: 1; min-width: 250px;">
+                <h3 style="margin-bottom: 15px; font-size: 18px; color: #333;">Services</h3>
+                <ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8;">
+                  <li style="color: #555;">Early Childhood Behavioral Consultation</li>
+                  <li style="color: #555;">1:1 Parent Coaching</li>
+                  <li style="color: #555;">Evidence-Based Strategies</li>
+                </ul>
+              </div>
+
+            </div>
+
+            <div style="text-align: center; margin-top: 40px; font-size: 14px; color: #777;">
+              &copy; 2025 Kelly Behavioral Consulting. All rights reserved.
+            </div>
+          </footer>
+
+          <script>
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+              anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                  target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                  });
+                }
+              });
+            });
+            // Fade in animation on scroll
+            const observerOptions = {
+              threshold: 0.1,
+              rootMargin: '0px 0px -50px 0px'
+            };
+            const observer = new IntersectionObserver(function(entries) {
+              entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('visible');
+                }
+              });
+            }, observerOptions);
+            // Observe all elements with fade-in class
+            document.querySelectorAll('.fade-in').forEach(el => {
+              observer.observe(el);
+            });
+            // Mobile menu toggle (placeholder functionality)
+            document.querySelector('.mobile-menu').addEventListener('click', function() {
+              const navLinks = document.querySelector('.nav-links');
+              navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            });
+            // Add some interactive hover effects
+            document.querySelectorAll('.service-card, .step').forEach(card => {
+              card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+              });
+              card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+              });
+            });
+          </script>
+
+</body>
+
+</html>
